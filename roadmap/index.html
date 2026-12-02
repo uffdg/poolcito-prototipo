@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poolcito · Roadmap a un año</title>
+<meta name="description" content="Roadmap de Poolcito de diciembre 2026 a diciembre 2027: fases, trimestres, métricas, decisiones pendientes y riesgos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pc-navy-900: #1F2B45; --pc-slate-600: #4C5164; --pc-amber-500: #F2B443; --pc-cream-200: #FCE6AD; --pc-cream-50: #FFF6E7;
+  --pc-sky-200: #D0E6F3; --pc-peach-200: #FAD6CA; --pc-rose-200: #FCD4CC; --pc-coral-500: #E0674C; --pc-mint-100: #D9F3E6;
+  --pc-green-700: #317C5B; --pc-amber-100: #FDE9B8; --line: #EFE3C8;
+  --font-display: "Bricolage Grotesque", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-md: 16px; --radius-lg: 22px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #FFFBF2; color: var(--pc-navy-900); font: 600 16px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pc-amber-500); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin: 0; }
+header.hero { background: var(--pc-cream-200); padding: 28px 0 36px; }
+.brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand a.back { text-decoration: none; font-weight: 800; font-size: 14px; background: #fff; padding: 8px 14px; border-radius: 999px; }
+.brand b { font: 800 22px var(--font-display); letter-spacing: -.02em; }
+.brand .upd { margin-left: auto; font-size: 13px; font-weight: 800; background: #fff; padding: 6px 12px; border-radius: 999px; }
+.hero h1 { font-size: clamp(34px, 5.5vw, 54px); margin-top: 24px; max-width: 860px; }
+.hero .lead { font-size: 18px; color: var(--pc-slate-600); max-width: 780px; margin: 14px 0 0; }
+.roles { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+nav.toc { position: sticky; top: 0; z-index: 5; background: rgba(255,251,242,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+nav.toc a { text-decoration: none; font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+nav.toc a:hover { background: var(--pc-cream-50); }
+section { padding: 52px 0 4px; scroll-margin-top: 56px; }
+h2 { font-size: 32px; }
+h3 { font-size: 20px; }
+.sub { color: var(--pc-slate-600); margin: 8px 0 22px; max-width: 780px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 2px 10px; border-radius: 999px; font: 800 12.5px var(--font-body); white-space: nowrap; }
+.c-navy { background: var(--pc-navy-900); color: #fff; } .c-amber { background: var(--pc-amber-100); } .c-mint { background: var(--pc-mint-100); color: var(--pc-green-700); }
+.c-sky { background: var(--pc-sky-200); } .c-peach { background: var(--pc-peach-200); } .c-grey { background: #EEF0F4; color: var(--pc-slate-600); } .c-rose { background: var(--pc-rose-200); color: #9A3A26; }
+.small { font-size: 14px; color: var(--pc-slate-600); }
+.est { font-style: italic; color: var(--pc-slate-600); font-weight: 700; }
+
+/* Resumen */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px; }
+.steps li b { display: block; font: 800 15px var(--font-display); color: var(--pc-coral-500); letter-spacing: .02em; margin-bottom: 4px; }
+
+/* Cronograma */
+.gantt-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
+.gantt { display: grid; grid-template-columns: 220px repeat(13, minmax(54px, 1fr)); min-width: 940px; position: relative; }
+.gantt .mh { font: 800 12px var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--pc-slate-600); padding: 12px 4px 10px; text-align: center; border-bottom: 1px solid var(--line); border-left: 1px dashed var(--line); }
+.gantt .mh.y { color: var(--pc-navy-900); }
+.gantt .corner { border-bottom: 1px solid var(--line); padding: 12px 16px 10px; font: 800 12px var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--pc-slate-600); }
+.gantt .rl { padding: 12px 16px; font-weight: 800; font-size: 14.5px; line-height: 1.25; border-bottom: 1px solid #F6EEDC; display: flex; align-items: center; gap: 8px; }
+.gantt .rl i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--pc-navy-900); color: #fff; font-size: 12px; display: grid; place-items: center; flex: none; }
+.gantt .cell { border-bottom: 1px solid #F6EEDC; border-left: 1px dashed #F3EAD6; }
+.gantt .bar { align-self: center; height: 30px; border-radius: 999px; margin: 0 4px; display: flex; align-items: center; padding: 0 12px; font: 800 12.5px var(--font-body); white-space: nowrap; overflow: visible; position: relative; z-index: 1; }
+.gantt .bar.soft { opacity: .55; }
+.gantt .gate { position: absolute; z-index: 2; right: -9px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 16px; height: 16px; background: var(--pc-amber-500); border: 2px solid var(--pc-navy-900); }
+.gantt .shade { z-index: 0; background: repeating-linear-gradient(135deg, rgba(31,43,69,.05) 0 6px, transparent 6px 12px); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--pc-slate-600); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend .dia { width: 12px; height: 12px; background: var(--pc-amber-500); border: 2px solid var(--pc-navy-900); transform: rotate(45deg); }
+.legend .hat { width: 18px; height: 12px; border-radius: 3px; background: repeating-linear-gradient(135deg, rgba(31,43,69,.18) 0 4px, transparent 4px 8px); border: 1px solid var(--line); }
+
+/* Fases */
+.fase { display: flex; flex-direction: column; gap: 10px; }
+.fase .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fase .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 15px var(--font-display); flex: none; }
+.fase dl { margin: 0; display: grid; gap: 8px; }
+.fase dt { font: 800 12px var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--pc-slate-600); }
+.fase dd { margin: 2px 0 0; font-size: 15px; }
+.fase .salida { background: var(--pc-mint-100); border-radius: 12px; padding: 10px 12px; }
+.fase .salida dt { color: var(--pc-green-700); }
+
+/* Tablas */
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #F6EEDC; }
+th { font: 800 12px var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--pc-slate-600); background: var(--pc-cream-50); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 800; }
+.t-trim td:first-child { min-width: 150px; }
+.t-trim td { min-width: 170px; }
+.t-dec td:first-child { width: 40px; font: 800 16px var(--font-display); color: var(--pc-coral-500); }
+.t-dec td:last-child { white-space: nowrap; }
+.t-risk td:first-child { min-width: 200px; } .t-risk td { min-width: 220px; }
+
+footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--pc-slate-600); font-size: 14px; }
+@media (max-width: 640px) { h2 { font-size: 26px; } .hero .lead { font-size: 16px; } }
+@media print { nav.toc { display: none; } header.hero { background: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <a class="back" href="../">← Seguimiento</a>
+      <b>Poolcito</b>
+      <span class="upd">Borrador · para revisar el viernes 04/12/2026</span>
+    </div>
+    <h1>Roadmap a un año: de los tests con familias a las tiendas</h1>
+    <p class="lead">Diciembre 2026 → diciembre 2027. Primero validamos el prototipo con familias reales, después construimos el MVP, lo probamos en 1–2 grupos de colegio y recién entonces publicamos en Android y iOS. Lo marcado <span class="est">(estimado)</span> es un supuesto a confirmar.</p>
+    <div class="roles" aria-label="Roles">
+      <span class="chip c-navy">La founder · decide</span>
+      <span class="chip" style="background:#fff">Diseño y producto · prototipo y frontend</span>
+      <span class="chip" style="background:#fff">Consultoría</span>
+      <span class="chip" style="background:#fff">Tecnología · backend, seguridad, infra</span>
+      <span class="chip" style="background:#fff">Desarrollo externo · tiendas y mantenimiento (a contratar)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones"><div class="wrap">
+  <a href="#resumen">Resumen</a><a href="#cronograma">Cronograma</a><a href="#fases">Fases</a><a href="#trimestres">Por trimestre</a><a href="#metricas">Métricas</a><a href="#decisiones">Decisiones</a><a href="#riesgos">Riesgos</a><a href="#guia">Documento guía</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="resumen">
+  <h2>Resumen</h2>
+  <p class="sub">Dónde estamos hoy y a dónde llegamos en doce meses.</p>
+  <ol class="steps">
+    <li><b>HOY</b>Prototipo navegable (React + TS, sin backend, datos ficticios, empaquetable con Capacitor). Puerta 2 aprobada; 1 y 3–6 abiertas. Todavía no hay decisiones de producto de la founder registradas.</li>
+    <li><b>DIC – ENE</b>Tests de usabilidad con familias reales sobre el prototipo 3 y cierre de las seis semanas con un <strong>documento guía</strong>.</li>
+    <li><b>FEB – MAY</b>Definición cerrada (brief, alcance, puertas 3–5) y <strong>MVP técnico</strong> sobre Supabase, con WhatsApp como canal clave.</li>
+    <li><b>MAY – JUL</b><strong>Piloto cerrado</strong> con 1–2 grupos de colegio, midiendo onboarding y retención a 7 y 30 días.</li>
+    <li><b>AGO – DIC</b>Tiendas (Android primero, después iOS), crecimiento por referidos y decisión de monetización con datos de tracción.</li>
+  </ol>
+</section>
+
+<section id="cronograma">
+  <h2>Cronograma</h2>
+  <p class="sub">Las siete fases mes a mes <span class="est">(estimado)</span>. El piloto tiene que caer con clases: arrancan en marzo y hay receso de invierno en julio.</p>
+  <div class="gantt-scroll" role="img" aria-label="Cronograma: Validación del prototipo dic–ene; Definición dic–feb; MVP técnico feb–may; Piloto cerrado may–jul; Publicación en tiendas ago–oct; Crecimiento por referidos sep–dic; Monetización y métricas continuo, con decisión oct–dic. Puertas de aprobación al cierre de validación, definición y piloto.">
+    <div class="gantt" id="gantt"></div>
+  </div>
+  <div class="legend"><span><i class="dia"></i>Puerta o decisión de la founder al cierre</span><span><i class="hat"></i>Receso de invierno</span></div>
+</section>
+
+<section id="fases">
+  <h2>Fases</h2>
+  <p class="sub">Qué incluye cada una, quién la lleva y qué tiene que pasar para darla por terminada.</p>
+  <div class="grid g2" id="fases-grid"></div>
+</section>
+
+<section id="trimestres">
+  <h2>Por trimestre</h2>
+  <p class="sub">Qué se hace, quién, qué se entrega y qué decide la founder en cada tramo.</p>
+  <div class="tw"><table class="t-trim">
+    <thead><tr><th>Trimestre</th><th>Qué se hace</th><th>Quién</th><th>Entregable</th><th>Decisión de la founder</th></tr></thead>
+    <tbody>
+      <tr><td><b>T0 · dic 2026 – feb 2027</b></td><td>Tests de usabilidad e iteraciones; brief, alcance y puertas 1, 3–5; spike de WhatsApp; Supabase + Terraform base; elegir desarrollo externo; acceso de lectura al repo para tecnología</td><td>Diseño y producto, consultoría, tecnología</td><td>Resultados de test; <b>documento guía</b>; alcance del MVP; spike de costos; arquitectura acordada</td><td>Objetivo del producto (Q-001, Q-010); problema (Q-030); alcance del MVP; cómo sigue el equipo después de las seis semanas; contratar tecnología y desarrollo externo</td></tr>
+      <tr><td><b>T1 · mar – may 2027</b></td><td>Construcción del MVP; revisión de seguridad; plantillas de WhatsApp aprobadas por Meta; política de privacidad; preparación del piloto con colegios; branding</td><td>Tecnología, diseño y producto, desarrollo externo; consultoría (piloto)</td><td>MVP en entorno de prueba; marca aplicada; kit del piloto (invitación, guía, soporte)</td><td>Colegios del piloto; branding; entidad legal y cuentas de desarrollador de tiendas; asesoría legal sobre datos de menores</td></tr>
+      <tr><td><b>T2 · jun – ago 2027</b></td><td>Piloto cerrado (antes y después del receso de invierno); ajustes; publicación en Android</td><td>Diseño y producto, tecnología, desarrollo externo</td><td>Informe del piloto con métricas; app en Google Play</td><td>Seguir / ajustar / pivotar; qué entra en la versión de tiendas</td></tr>
+      <tr><td><b>T3 · sep – nov 2027</b></td><td>Publicación en iOS; referidos; experimentos A/B; encuesta de disposición a pagar; alianzas</td><td>Desarrollo externo, diseño y producto, tecnología, la founder</td><td>App en App Store; panel de métricas; informe de monetización</td><td>Modelo de ingresos; alianzas institucionales; si hace falta migrar a AWS/GCP (ventas a empresas)</td></tr>
+      <tr><td><b>Cierre · dic 2027</b></td><td>Balance del año; plan 2028 para el arranque de clases</td><td>Todos</td><td>Roadmap 2028</td><td>Prioridades y equipo 2028</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="metricas">
+  <h2>Métricas</h2>
+  <p class="sub">Las metas son tentativas <span class="est">(estimado)</span> y se validan en el piloto. El panel no guarda datos personales.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Métrica</th><th>Qué mide</th><th>Meta tentativa</th></tr></thead>
+    <tbody>
+      <tr><td><b>Onboarding completo</b></td><td>Alta + núcleo familiar + 1 chico + 1 actividad</td><td>≥ 60 % de quienes empiezan</td></tr>
+      <tr><td><b>Otro adulto se suma</b></td><td>Invitaciones al núcleo aceptadas (app o vista web)</td><td>≥ 50 %</td></tr>
+      <tr><td><b>Retención 7 días</b></td><td>Familias que vuelven en la semana 2</td><td>≥ 40 %</td></tr>
+      <tr><td><b>Retención 30 días</b></td><td>Familias activas al mes</td><td>≥ 25 %</td></tr>
+      <tr><td><b>Traslados resueltos</b></td><td>Huecos cubiertos dentro de la app o vía WhatsApp</td><td>Línea de base en el piloto</td></tr>
+      <tr><td><b>Referidos</b></td><td>Familias nuevas por familia activa</td><td>Línea de base en el piloto</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="decisiones">
+  <h2>Decisiones pendientes de la founder</h2>
+  <p class="sub">Ordenadas por prioridad, con fecha límite sugerida. Cada una destraba una fase.</p>
+  <div class="tw"><table class="t-dec">
+    <thead><tr><th>#</th><th>Decisión</th><th>Por qué ahora</th><th>Fecha límite</th></tr></thead>
+    <tbody id="dec-body"></tbody>
+  </table></div>
+</section>
+
+<section id="riesgos">
+  <h2>Riesgos y supuestos</h2>
+  <p class="sub">Lo que puede salir mal, cuánto pega y cómo lo cubrimos.</p>
+  <div class="tw"><table class="t-risk">
+    <thead><tr><th>Riesgo o supuesto</th><th>Impacto</th><th>Mitigación</th></tr></thead>
+    <tbody id="risk-body"></tbody>
+  </table></div>
+</section>
+
+<section id="guia">
+  <h2>Al terminar las seis semanas</h2>
+  <p class="sub">El trabajo actual del equipo cierra con un <strong>documento guía</strong> para que la founder gestione las decisiones y el trabajo técnico sin depender de diseño y producto.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Parte del documento guía</th><th>Contenido</th></tr></thead>
+    <tbody>
+      <tr><td><b>Problema, promesa y principios</b></td><td>Lo validado en las puertas 1 y 3; principios de producto (sin saldos, convivir con WhatsApp, datos mínimos)</td></tr>
+      <tr><td><b>Alcance del MVP</b></td><td>Qué entra, qué no, en qué orden; historias de usuario (puerta 4)</td></tr>
+      <tr><td><b>Prototipo validado</b></td><td>Link en Vercel, flujos F1–F11 + SOS, resultados de los tests y cambios hechos (puertas 5 y 6)</td></tr>
+      <tr><td><b>Requerimientos para tecnología</b></td><td>Modelo de datos actual (agenda, traslados, excepciones, traspasos), autenticación, WhatsApp, privacidad, métricas y A/B</td></tr>
+      <tr><td><b>Requerimientos para desarrollo externo</b></td><td>Empaquetado con Capacitor, tiendas, funciones nativas, mantenimiento; criterios para contratar</td></tr>
+      <tr><td><b>Roadmap y decisiones</b></td><td>Este documento actualizado; registro de decisiones y preguntas abiertas</td></tr>
+      <tr><td><b>Riesgos</b></td><td>La sección de riesgos, con dueño por riesgo</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:14px">Después de la entrega, la founder decide si diseño y producto sigue (frontend del MVP, piloto, tests). Diseño y producto no hace backend ni gestión de tiendas.</p>
+</section>
+
+</main>
+<footer><div class="wrap">Poolcito · roadmap a un año. Borrador del 01/12/2026 para revisar con la founder y tecnología. Fuentes: reunión del 27/11, registros del proyecto (estado, decisiones, preguntas abiertas, hipótesis) y la especificación del prototipo 3. Para actualizar esta página, editá el bloque <code>DATA</code> al final del archivo.</div></footer>
+
+<script>
+/* ===== DATA: editar acá ===== */
+const MESES = ['Dic', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'] // dic 2026 → dic 2027
+const FASES = [
+  // [nombre, desde (0 = dic 2026), hasta (incluido), color, puerta al cierre, tramo suave {desde, hasta}?, quién, incluye, salida]
+  { t: 'Validación del prototipo', a: 0, b: 1, c: '#FAD6CA', gate: 'Puerta 6 lista para revisión', who: 'Diseño y producto, consultoría', inc: 'Prototipo 3 en Vercel, punta a punta sin ayudas; guion de test; 2 rondas de usabilidad (estimado: 5 familias por ronda), con al menos 2 familias fuera de la red (Q-020); iteraciones entre rondas; testear H1–H6, el SOS, los eventos de una sola vez y el seguimiento en vivo (H4).', out: 'Rondas hechas y resumidas; problemas críticos resueltos; puerta 6 lista para revisión.' },
+  { t: 'Definición', a: 0, b: 2, c: '#FDE9B8', gate: 'Puertas 1, 3, 4 y 5 aprobadas', who: 'Diseño y producto, consultoría, tecnología; aprueba la founder', inc: 'Brief, alcance del MVP e historias; insights priorizados; flujos y UI; requerimientos técnicos; spike de costos de WhatsApp; perfil empresarial modelado.', out: 'Puertas 1, 3, 4 y 5 aprobadas; alcance del MVP cerrado y firmado; documento guía entregado.' },
+  { t: 'MVP técnico', a: 2, b: 5, c: '#D0E6F3', who: 'Tecnología (backend, seguridad), diseño y producto (frontend), desarrollo externo (empaquetado)', inc: 'Supabase (auth, base, RLS) con infraestructura en Terraform, portable a AWS/GCP; alta por celular con código por WhatsApp (SMS de respaldo); núcleo familiar, chicos y agenda (actividades y eventos); traslados y traspaso; avisos por WhatsApp; vistas web para quien no tiene la app; métricas y flags para A/B; revisión de seguridad y privacidad de menores.', out: 'Recorrido completo con datos reales en un entorno de prueba; revisión de seguridad aprobada; costo por familia activa medido; política de privacidad y términos listos.' },
+  { t: 'Piloto cerrado', a: 5, b: 7, c: '#D9F3E6', gate: 'Seguir, ajustar o pivotar', who: 'Diseño y producto, consultoría, tecnología; la founder consigue los grupos', inc: '1–2 grupos de colegio (estimado: 20–40 familias); web/PWA más prueba cerrada de Android (y TestFlight si llega); soporte directo; entrevistas de seguimiento.', out: '4+ semanas de uso real; retención a 30 días medida; decisión «seguir, ajustar o pivotar» tomada por la founder.' },
+  { t: 'Publicación en tiendas', a: 8, b: 10, c: '#FCD4CC', who: 'Desarrollo externo, tecnología, diseño y producto (fichas, capturas)', inc: 'Branding final; fichas de tienda; Android (Google Play) primero, iOS (App Store) después, más exigente en revisión; push nativo y ubicación en segundo plano; mantenimiento.', out: 'Apps aprobadas y publicadas en las dos tiendas; contrato de mantenimiento firmado.' },
+  { t: 'Crecimiento por referidos', a: 9, b: 12, c: '#E7E1F7', who: 'Diseño y producto, la founder (alianzas), tecnología (datos)', inc: 'Invitación por WhatsApp como motor (familia → otra familia → grupo de colegio); coeficiente de referidos; experimentos A/B sobre invitación y onboarding; posibles alianzas institucionales (seguridad vial).', out: 'Crecimiento orgánico sostenido mes a mes (meta a definir); preparar el arranque de clases 2028.' },
+  { t: 'Monetización y métricas', a: 0, b: 12, c: '#F2B443', soft: [0, 9], gate: 'Modelo de ingresos 2028', who: 'Tecnología (datos), diseño y producto, consultoría; decide la founder', inc: 'Panel de métricas sin datos personales (onboarding, retención 7/30 días, traslados resueltos, invitaciones aceptadas); encuesta de disposición a pagar; evaluar pago, publicidad (incluida la territorial por geolocalización), donaciones.', out: 'Modelo de ingresos 2028 elegido con datos de tracción. Continuo todo el año; la decisión se toma entre octubre y diciembre.' },
+]
+const RECESO = 7 // julio
+const DECISIONES = [
+  ['Objetivo del producto y del negocio: ¿qué tiene que demostrar el MVP? ¿Producto para el mercado, inversión, portfolio? (Q-001, Q-010)', 'Define alcance, plazos y equipo', '04/12/2026'],
+  ['Problema y promesa: validar la reformulación «gestionar en comunidad y repartir la carga» (Q-030) y la promesa ampliada (organización de la familia, no solo traslados)', 'Base del brief y de los tests', '11/12/2026'],
+  ['Cómo sigue el trabajo después de las seis semanas: quién ejecuta el roadmap, quién decide el día a día, si se extiende el trabajo de diseño y producto', 'Sin esto, el documento guía no tiene dueño', '18/12/2026'],
+  ['Reclutar familias fuera de la red para los tests (Q-020)', 'Los tests arrancan en diciembre', '11/12/2026'],
+  ['Alcance del MVP: qué entra (SOS, seguimiento en vivo, eventos de una sola vez, turnos médicos, perfil empresarial) y qué queda para después; calificaciones y ranking fuera o dentro (Q-017, Q-023)', 'Tecnología no puede estimar sin alcance', '≈ 08/01/2027 (estimado)'],
+  ['Contratar tecnología y desarrollo externo (alcance, propiedad del código, mantenimiento)', 'El MVP arranca en febrero', '31/01/2027'],
+  ['WhatsApp: solo links wa.me (gratis, la persona envía; D-016) vs. API oficial de WhatsApp Business para códigos de acceso y avisos automáticos (con costo por mensaje)', 'Cambia arquitectura y costo por familia', '31/01/2027'],
+  ['Entidad legal, cuentas de tiendas y asesoría sobre datos de menores', 'Las tiendas y la política de privacidad lo exigen', '31/03/2027'],
+  ['Colegios del piloto (1–2 grupos)', 'El piloto necesita clases en curso', '31/03/2027'],
+  ['Branding (la marca está registrada; paleta sin violeta)', 'Las fichas de tienda lo necesitan', '30/04/2027'],
+  ['Seguir / ajustar / pivotar después del piloto', 'Habilita la publicación', '31/07/2027'],
+  ['Modelo de ingresos (pago, publicidad, donaciones)', 'Con datos de tracción', '30/11/2027'],
+]
+const RIESGOS = [
+  ['Costos de WhatsApp: la API oficial cobra por mensaje de plantilla y Meta cambia precios y reglas; no hay spike de costos todavía', 'Costo variable que crece con el uso; un producto gratis puede no sostenerlo', 'Spike con tecnología en T0; por defecto links wa.me (sin costo, D-016); API solo para lo crítico (código de acceso, aviso de llegada, SOS); push nativo cuando haya app instalada; medir costo por familia activa en el piloto'],
+  ['Adopción por el otro adulto (pareja, otro hogar, abuelos, niñeras; posible resistencia cultural a una app que expone quién hace qué)', 'Sin el segundo adulto la app no reparte nada (H6)', 'Vistas web sin instalar; invitación por WhatsApp; nada de comparaciones ni saldos (D-014); el reparto en casa visible solo dentro de la casa; medir invitaciones aceptadas desde el primer test'],
+  ['Privacidad de menores', 'Riesgo legal, de reputación y de rechazo en tiendas', 'Datos mínimos (nombre y grado); ubicación solo durante el viaje activo y sin guardar el recorrido; dirección visible solo tras un acuerdo; links firmados y con vencimiento; RLS en Supabase; revisión de seguridad; asesoría legal; consentimiento explícito'],
+  ['Dependencia de desarrollo externo', 'Bloqueo para publicar y mantener, sobre todo iOS', 'Repo y cuentas de tienda a nombre de Poolcito; requerimientos documentados en el documento guía; Capacitor estándar; CI y traspaso documentado como condición del contrato'],
+  ['Revisión de Apple a apps hechas con web view (funcionalidad mínima)', 'Rechazo o demora en iOS', 'Android primero; sumar funciones nativas (push, ubicación en segundo plano, widgets) antes de enviar a iOS'],
+  ['Seguimiento en vivo vs. hipercontrol (H4: parte de la muestra lo rechaza)', 'Rechazo o consumo de batería', 'Testearlo en las rondas de usabilidad; acotado al viaje; opcional'],
+  ['Calendario escolar', 'Un piloto en verano no mide nada', 'Piloto entre mayo y julio (estimado); crecimiento apuntado a clases 2028'],
+  ['Muestra sesgada (escuela privada, auto propio, red cercana)', 'Decisiones sobre un perfil que no representa al mercado', 'Reclutar fuera de la red (Q-020); un colegio del piloto con otro perfil'],
+  ['Supuesto: Supabase alcanza hasta ventas a empresas', 'Migrar tarde cuesta', 'Terraform y capa de datos portable desde el día uno; migrar a AWS/GCP solo cuando haga falta ISO 27001 / SOC 2'],
+  ['Decisiones de la founder en el camino crítico', 'Cada puerta sin aprobar frena una fase', 'Fechas límite de la sección de decisiones; una sola persona aprueba cada puerta'],
+]
+/* ===== fin DATA ===== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const est = s => esc(s).replace(/\((estimado[^)]*)\)/g, '<span class="est">($1)</span>')
+
+// Cronograma: fila de meses + una fila por fase; la columna 1 es el nombre.
+const g = document.getElementById('gantt')
+let html = '<div class="corner">Fase</div>' + MESES.map((m, i) => `<div class="mh${i === 0 || i === 1 ? ' y' : ''}">${m}${i === 0 ? ' ’26' : i === 1 ? ' ’27' : ''}</div>`).join('')
+FASES.forEach((f, r) => {
+  const row = r + 2
+  html += `<div class="rl" style="grid-row:${row};grid-column:1"><i>${r + 1}</i>${esc(f.t)}</div>`
+  for (let c = 0; c < 13; c++) html += `<div class="cell${c === RECESO ? ' shade' : ''}" style="grid-row:${row};grid-column:${c + 2}"></div>`
+  if (f.soft) html += `<div class="bar soft" style="grid-row:${row};grid-column:${f.soft[0] + 2} / ${f.soft[1] + 3};background:${f.c}">continuo</div>`
+  const a = f.soft ? f.soft[1] + 1 : f.a
+  html += `<div class="bar" style="grid-row:${row};grid-column:${a + 2} / ${f.b + 3};background:${f.c}">${f.soft ? 'decisión' : esc(MESES[f.a].toLowerCase() + ' – ' + MESES[f.b].toLowerCase())}${f.gate ? `<span class="gate" title="${esc(f.gate)}"></span>` : ''}</div>`
+})
+g.innerHTML = html
+
+// Fases
+document.getElementById('fases-grid').innerHTML = FASES.map((f, i) => `
+  <article class="card fase">
+    <div class="top"><span class="n" style="background:${f.c}">${i + 1}</span><h3>${esc(f.t)}</h3><span class="chip c-grey">${f.soft ? 'todo el año' : esc(MESES[f.a].toLowerCase()) + ' – ' + esc(MESES[f.b].toLowerCase())} <span class="est">(estimado)</span></span></div>
+    <dl>
+      <div><dt>Incluye</dt><dd>${est(f.inc)}</dd></div>
+      <div><dt>Quién</dt><dd>${esc(f.who)}</dd></div>
+      <div class="salida"><dt>Criterio de salida</dt><dd>${est(f.out)}</dd></div>
+    </dl>
+  </article>`).join('')
+
+// Decisiones y riesgos
+document.getElementById('dec-body').innerHTML = DECISIONES.map(([d, p, f], i) => `<tr><td>${i + 1}</td><td><b>${est(d)}</b></td><td>${esc(p)}</td><td><span class="chip ${i < 4 ? 'c-rose' : i < 7 ? 'c-amber' : 'c-grey'}">${est(f)}</span></td></tr>`).join('')
+document.getElementById('risk-body').innerHTML = RIESGOS.map(([r, i, m]) => `<tr><td><b>${esc(r)}</b></td><td>${esc(i)}</td><td>${est(m)}</td></tr>`).join('')
+</script>
+</body>
+</html>
