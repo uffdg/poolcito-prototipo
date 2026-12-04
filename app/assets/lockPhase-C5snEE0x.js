@@ -1,1 +1,0 @@
-var e=`poolcito:fase`;export{e as t};
