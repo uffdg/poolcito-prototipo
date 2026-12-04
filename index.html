@@ -338,8 +338,7 @@ $("stages").innerHTML = DATA.stages.map(([t, s, p], i) => `<div class="stage ${s
 $("gates").innerHTML = DATA.gates.map(([n, t, who, st, cls, note]) => `<div class="gate"><span class="n">${n}</span><div><div class="t">${esc(t)}</div>${who ? `<div class="d">${esc(who)}</div>` : ""}</div><div class="st"><span class="chip s-${cls}">${esc(st)}</span><span class="small">${esc(note)}</span></div></div>`).join("");
 const fills = ["var(--pc-amber-500)", "var(--pc-sky-200)", "var(--pc-peach-200)", "var(--pc-mint-100)", "var(--pc-cream-200)", "var(--pc-rose-200)"];
 $("deliv").innerHTML = DATA.deliv.map(([ic, t, p, href, tags, feat], i) => {
-  const ext = !href.startsWith("./");
-  return `<a class="card deliv ${feat ? "feature" : ""}" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ""}><div class="top"><span class="icirc" style="background:${feat ? "var(--pc-amber-500)" : fills[i % fills.length]};color:var(--pc-navy-900)">${ICON[ic] || ""}</span><h3>${esc(t)}</h3></div><p>${esc(p)}</p><div class="meta">${tags.map(g => `<span class="chip ${feat ? "s-doing" : "s-todo"}">${esc(g)}</span>`).join("")}</div></a>`;
+  return `<a class="card deliv ${feat ? "feature" : ""}" href="${href}" target="_blank" rel="noopener"><div class="top"><span class="icirc" style="background:${feat ? "var(--pc-amber-500)" : fills[i % fills.length]};color:var(--pc-navy-900)">${ICON[ic] || ""}</span><h3>${esc(t)}</h3></div><p>${esc(p)}</p><div class="meta">${tags.map(g => `<span class="chip ${feat ? "s-doing" : "s-todo"}">${esc(g)}</span>`).join("")}</div></a>`;
 }).join("");
 const kind = { P: "Problema", A: "Alcance", D: "Diseño", N: "Negocio", I: "Investigación" };
 $("ceo").innerHTML = DATA.ceo.map(([k, q, ref]) => `<div class="item"><span class="id">${kind[k]}</span><div class="tx"><b>${esc(q)}</b><div class="who">${esc(ref)}</div></div></div>`).join("");
