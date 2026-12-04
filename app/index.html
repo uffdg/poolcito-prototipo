@@ -8,27 +8,12 @@
     <title>Poolcito</title>
     <!-- Sin el panel de demo lateral (vista de participante), la app no deja lugar a la izquierda. -->
     <style>html.sin-panel body{padding-left:0}</style>
-    <script type="module" crossorigin src="./assets/main-BhZXfl-A.js"></script>
+    <script type="module" crossorigin src="./assets/main-SHXpBXCC.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/channel-B2rayALv.js">
     <link rel="stylesheet" crossorigin href="./assets/channel-B_VMY_PD.css">
-    <link rel="stylesheet" crossorigin href="./assets/main-DkfZLyfH.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-DgLbpDhL.css">
   </head>
   <body>
     <div id="root"></div>
-    <!-- Grano de papel («pelusa») para todas las ilustraciones: se aplica por CSS con filter: url(#grano) (src/styles/index.css). -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <filter id="grano" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="7" stitchTiles="stitch" result="ruido" />
-        <!-- Dónde hay dibujo: lo más oscuro que el crema del fondo (así el recuadro de la imagen no se nota). -->
-        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.28 -4.29 -0.43 0 5.4" result="dibujo" />
-        <feComposite in="dibujo" in2="SourceAlpha" operator="in" result="dibujo2" />
-        <!-- Motas oscuras (tinta) donde el ruido baja y claras (crema) donde sube. Intensidad: el último número de cada fila. -->
-        <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.09  -2.4 0 0 0 0.86" result="oscuras" />
-        <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0.98  0 0 0 0 0.96  0 0 0 0 0.92  2.4 0 0 0 -1.54" result="claras" />
-        <feMerge result="motas"><feMergeNode in="oscuras" /><feMergeNode in="claras" /></feMerge>
-        <feComposite in="motas" in2="dibujo2" operator="in" result="motas2" />
-        <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="motas2" /></feMerge>
-      </filter>
-    </svg>
   </body>
 </html>
