@@ -124,6 +124,10 @@ ul.rules { margin: 0; padding-left: 20px; } ul.rules li { margin: 6px 0; }
 pre { background: var(--texto); color: var(--crema); border-radius: var(--radius-tarjeta); padding: 20px; overflow: auto; font: 500 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
 footer { padding: 56px 0 64px; color: var(--texto-2); font-size: 14px; }
 @media (max-width: 640px) { .type { grid-template-columns: 1fr; } }
+nav.toc a.on, nav a.on { background: var(--texto); color: var(--crema); }
+section[id] { scroll-margin-top: 64px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -336,6 +340,31 @@ document.querySelector("#contrast tbody").innerHTML = PAIRS.map(([fg, bg, use, m
   return `<tr><td><code>${fg.startsWith("#") ? "blanco" : fg}</code> sobre <code>${bg}</code></td><td><span class="demo" style="color:${a};background:${b}">Aa Poolcito</span></td><td class="${ok ? "ok" : "warn"}">${f(r)}:1 ${ok ? "✓" : "✗"}</td><td>${use}</td></tr>`;
 }).join("");
 document.getElementById("tokens-pre").textContent = ":root {\n" + Object.entries(C).map(([k, v]) => `  --color-${k}: ${v};`).join("\n") + "\n  --radius-tarjeta: 20px;\n  --radius-control: 10px;\n  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;\n  --font-default: 'Inter', system-ui, sans-serif;\n}";
+</script>
+<script>
+/* La sección que se está viendo queda marcada en la navegación: la que se tocó (hasta que la persona vuelve a desplazarse) o la que está arriba. */
+(() => {
+  const nav = document.querySelector("nav");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  const mark = id => links.forEach(a => {
+    const on = a.getAttribute("href") === "#" + id;
+    a.classList.toggle("on", on);
+    if (on) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current");
+  });
+  let pinned = location.hash ? location.hash.slice(1) : null;
+  links.forEach(a => a.addEventListener("click", () => { pinned = a.getAttribute("href").slice(1); mark(pinned); }));
+  ["wheel", "touchmove", "keydown"].forEach(ev => addEventListener(ev, () => { pinned = null; }, { passive: true }));
+  const spy = () => {
+    if (pinned) return mark(pinned);
+    const top = nav.getBoundingClientRect().bottom + 24;
+    let cur = null;
+    for (const s of secs) if (s.getBoundingClientRect().top <= top) cur = s.id;
+    if (cur && window.innerHeight + scrollY >= document.body.scrollHeight - 4) cur = secs.at(-1).id;
+    if (cur) mark(cur); else links.forEach(a => { a.classList.remove("on"); a.removeAttribute("aria-current"); });
+  };
+  addEventListener("scroll", spy, { passive: true }); spy();
+})();
 </script>
 </body>
 </html>

@@ -143,6 +143,10 @@ h2 { font-size: 34px; }
 .ev div { font-weight: 500; }
 
 footer { padding: 56px 0 64px; color: var(--texto-2); font-size: 14px; }
+nav.toc a.on, nav a.on { background: var(--texto); color: var(--crema); }
+section[id] { scroll-margin-top: 64px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -359,6 +363,31 @@ $("qs").innerHTML = DATA.questions.map(([id, t, d, who]) => `<div class="item"><
 $("ds").innerHTML = DATA.decisions.map(([id, f, d]) => `<div class="item"><span class="id">${esc(id)}${f ? `<br><span style="font-weight:500;color:var(--texto-2)">${esc(f)}</span>` : ""}</span><div class="tx">${esc(d)}</div></div>`).join("");
 $("past").innerHTML = DATA.past.map(([f, d]) => `<div class="ev"><time>${f}</time><div>${esc(d)}</div></div>`).join("");
 $("next").innerHTML = DATA.next.map(([f, d]) => `<div class="ev next"><time>${f}</time><div>${esc(d)}</div></div>`).join("");
+</script>
+<script>
+/* La sección que se está viendo queda marcada en la navegación: la que se tocó (hasta que la persona vuelve a desplazarse) o la que está arriba. */
+(() => {
+  const nav = document.querySelector("nav");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  const mark = id => links.forEach(a => {
+    const on = a.getAttribute("href") === "#" + id;
+    a.classList.toggle("on", on);
+    if (on) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current");
+  });
+  let pinned = location.hash ? location.hash.slice(1) : null;
+  links.forEach(a => a.addEventListener("click", () => { pinned = a.getAttribute("href").slice(1); mark(pinned); }));
+  ["wheel", "touchmove", "keydown"].forEach(ev => addEventListener(ev, () => { pinned = null; }, { passive: true }));
+  const spy = () => {
+    if (pinned) return mark(pinned);
+    const top = nav.getBoundingClientRect().bottom + 24;
+    let cur = null;
+    for (const s of secs) if (s.getBoundingClientRect().top <= top) cur = s.id;
+    if (cur && window.innerHeight + scrollY >= document.body.scrollHeight - 4) cur = secs.at(-1).id;
+    if (cur) mark(cur); else links.forEach(a => { a.classList.remove("on"); a.removeAttribute("aria-current"); });
+  };
+  addEventListener("scroll", spy, { passive: true }); spy();
+})();
 </script>
 </body>
 </html>
