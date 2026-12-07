@@ -188,7 +188,7 @@ html { scroll-behavior: smooth; }
 
 <section id="puertas">
   <h2>Puertas de aprobación</h2>
-  <p class="sub">Nada pasa de una etapa a otra sin quedar aprobado.</p>
+  <p class="sub">Nada pasa de una etapa a otra sin quedar aprobado. Solo la 2 está aprobada; las demás tienen trabajo hecho que espera revisión.</p>
   <div class="gates" id="gates"></div>
 </section>
 
@@ -254,12 +254,12 @@ const DATA = {
     ["Validación", "doing", "Tests de usabilidad con familias sobre el prototipo 3: guion y panel de moderación listos. Ventana de validación hasta el 16/12."],
   ],
   gates: [
-    ["1", "Objetivo y restricciones de negocio", "", "En preparación", "doing", "Hay notas de la founder (05/12) y roadmap; falta la síntesis formal"],
+    ["1", "Objetivo y restricciones de negocio", "", "En preparación", "doing", "Hay notas de la founder (05/12) y roadmap; falta la síntesis formal y que la founder lo apruebe"],
     ["2", "Plan de investigación con usuarios", "", "Aprobada", "done", "Entrevistas y encuesta hechas"],
-    ["3", "Insights priorizados", "", "No iniciada", "todo", "Lista para revisar: síntesis, reporte y la carga mental como dolor de fondo"],
-    ["4", "Brief y alcance del prototipo", "", "No iniciada", "todo", "Insumos listos: plan del backend por cortes y casos de uso"],
-    ["5", "Flujos, contenido y UI", "", "No iniciada", "todo", "Sistema de diseño y prototipo 3, provisionales"],
-    ["6", "Prototipo validado", "", "No iniciada", "todo", "Con los tests de usabilidad de diciembre"],
+    ["3", "Insights priorizados", "", "En preparación", "doing", "Síntesis, reporte y la carga mental como dolor de fondo; falta el Doc «Insights» y validarlo con la founder"],
+    ["4", "Brief y alcance del prototipo", "", "En preparación", "doing", "Casos de uso y plan del backend por cortes listos; faltan el brief y el alcance escritos"],
+    ["5", "Flujos, contenido y UI", "", "En preparación", "doing", "Prototipo 3 con 16 flujos y sistema de diseño; falta revisarlos y aprobarlos"],
+    ["6", "Prototipo validado", "", "En curso", "doing", "Tests de usabilidad con familias hasta el 16/12"],
   ],
   deliv: [
     ["LuSmartphone", "Prototipo 3 · flujos navegables", "14 recorridos entre integrantes (de un celular a otro, filtrables por persona) y los 16 flujos con sus casos borde, pantalla por pantalla, con la app real adentro. Cada paso dice qué servicio del backend necesita. ← → para pasar.", "./prototipo-3/", ["Nuevo", "Actualizado 07/12"], "top", ["R4.4", "R9.2", "R7.4"]],
