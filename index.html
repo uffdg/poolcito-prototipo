@@ -160,7 +160,7 @@ html { scroll-behavior: smooth; }
     </div>
     <h1>Seguimiento del <span class="mano">proyecto</span></h1>
     <p class="lead">Dónde estamos, qué ya está hecho, qué tiene que decidir la founder y qué viene. El objetivo: llegar a un prototipo webview de punta a punta, testeable con familias.</p>
-    <div class="insight"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg></span><div><b>No es pedir una mano: es gestionar en comunidad y distribuir responsabilidades.</b><span>Objetivo: aminorar la carga cognitiva de quienes gestionan, en la red de familias y en la familia responsable. Insight del 03/11, a validar con la founder.</span></div></div>
+    <div class="insight"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg></span><div><b>No es pedir una mano: es gestionar en comunidad y distribuir responsabilidades.</b><span>Objetivo: aminorar la carga cognitiva de quienes gestionan, en la red de familias y en la familia responsable. Insight del 03/11, validado con la founder.</span></div></div>
     </div>
   <img class="barrio" src="./img/portada-barrio.jpg" alt="" width="2928" height="352">
   <div>
@@ -256,7 +256,7 @@ const DATA = {
   gates: [
     ["1", "Objetivo y restricciones de negocio", "", "En preparación", "doing", "Hay notas de la founder (05/12) y roadmap; falta la síntesis formal y que la founder lo apruebe"],
     ["2", "Plan de investigación con usuarios", "", "Aprobada", "done", "Entrevistas y encuesta hechas"],
-    ["3", "Insights priorizados", "", "En preparación", "doing", "Síntesis, reporte y la carga mental como dolor de fondo; falta el Doc «Insights» y validarlo con la founder"],
+    ["3", "Insights priorizados", "", "En preparación", "doing", "Síntesis, reporte y la carga mental como dolor de fondo; insight principal validado con la founder; falta el Doc «Insights»"],
     ["4", "Brief y alcance del prototipo", "", "En preparación", "doing", "Casos de uso y plan del backend por cortes listos; faltan el brief y el alcance escritos"],
     ["5", "Flujos, contenido y UI", "", "En preparación", "doing", "Prototipo 3 con 16 flujos y sistema de diseño; falta revisarlos y aprobarlos"],
     ["6", "Prototipo validado", "", "En curso", "doing", "Tests de usabilidad con familias hasta el 16/12"],
@@ -292,7 +292,6 @@ const DATA = {
     ["I", "¿Sumamos familias fuera de la red cercana a los tests de usabilidad?", "Q-020"],
   ],
   questions: [
-    ["Q-030", "Problema y alcance reformulados", "Gestionar en comunidad y repartir la carga; incluye a la familia responsable. Las notas de la founder del 05/12 lo refuerzan con la carga mental.", ""],
     ["Q-023", "Puntos y calificaciones", "La evidencia va en contra de puntajes entre familias; la bóveda de puntos sería solo dentro de la casa.", ""],
     ["Q-011", "Backend", "Plan por cortes sobre Supabase, portable a AWS o GCP (07/12). Falta presupuestarlo con tecnología.", ""],
     ["Q-019", "Consentimiento", "No consta un consentimiento formal en las entrevistas; hace falta para los tests de usabilidad.", ""],
@@ -303,6 +302,7 @@ const DATA = {
   ],
   openCount: 25, totalCount: 32,
   decisions: [
+    ["Founder · Q-030", "a registrar", "Validado el insight del 03/11: no es pedir una mano, es gestionar en comunidad y repartir responsabilidades, para bajar la carga de quienes gestionan, en la red y en la familia responsable."],
     ["Equipo · 07/12", "a registrar", "El reparto en casa mide solo traslados, en tono neutral y de juego, sin historial; la bóveda de puntos viene después. Ingreso con celular o mail."],
     ["Reunión · 04/12", "a registrar", "Títulos en Bricolage Grotesque; eslogan «Compartimos recorridos»; las tareas de la casa quedan fuera de alcance; se saca la tarjeta del día; se puede saltear el alta."],
     ["Reunión · 27/11", "a registrar", "WhatsApp se integra, no se reemplaza: la app arma el mensaje y quien no tiene la app usa una vista web. El MVP arranca en Supabase, portable a AWS o GCP. Alerta urgente con nivel de urgencia. Sin violeta. Gratis al principio."],
